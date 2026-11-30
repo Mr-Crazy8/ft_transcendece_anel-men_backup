@@ -1,0 +1,24 @@
+services:
+  postgresql:
+    image: postgres:bookworm
+    restart: on-failure
+
+    environment:
+      POSTGRES_USER: TEST
+      POSTGRES_PASSWORD: TSET
+      POSTGRES_DB: testdb
+
+    volumes:
+      - postgres:/var/lib/postgresql
+
+    # Publish on the dev container's localhost. This works in Codespaces,
+    # where `network_mode: host` does not reliably expose the port.
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres:
+
+# networks:
+#   test:
+#     driver: bridge 
