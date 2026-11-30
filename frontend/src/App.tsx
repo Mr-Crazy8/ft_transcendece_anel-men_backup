@@ -184,7 +184,7 @@ export default function App() {
   }
 
   return (
-    <div className="h-dvh bg-[#0E0F13] text-[#F4F4F7] flex flex-col overflow-hidden">
+    <div className="h-screen supports-[height:100dvh]:h-dvh bg-[#0E0F13] text-[#F4F4F7] flex flex-col overflow-hidden">
 
       <TopNavbar
         onSearchChange={setSearchQuery}

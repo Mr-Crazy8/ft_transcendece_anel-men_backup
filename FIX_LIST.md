@@ -7,11 +7,25 @@ Priority tags: **P0** = broken / security hole, fix before anything else · **P1
 
 ---
 
+## ▶ Do this next (in order)
+
+Work top to bottom. Each step unblocks or protects the ones after it. Details for each are in the numbered sections below.
+
+1. **Make the project start with one command** (§0): fill in `backend/Dockerfile`, add the backend and frontend to `docker-compose.yml`, and move the database password into `.env`. Everyone on the team, and the evaluators, need this before anything else.
+2. **Keep chat working after 10 minutes** (§3, first item): change `auth: { token }` in `frontend/src/api/socket.ts` to a function, so reconnects send a fresh token. It's a one-line fix for the biggest user-visible chat bug.
+3. **Validate what users send** (§1, first three items): check `recipient_id` on new conversations, give message content a type and a max length, and rate-limit socket events. Right now anyone can crash the server or spam it.
+4. **Build the missing features** (§6): the `friends` and `interview` backend modules are empty files, and the Connections tab has no page. These are required features, not polish.
+5. **Fix the review's open items** (§9 below): logo click, message draft, auto-scroll, phone tap sizes. They're small; about an hour in total.
+6. **Structured notifications** (§2, first two items): store a type and a payload instead of parsing text with a regex, and stop creating a notification for every chat message.
+7. **Then the rest of P1** in §1, §4 and §5, followed by P2 cleanup (§8).
+
+---
+
 ## 0. Build & run
 
 - [x] **P0** `npm run build` failed: `InterviewPage.tsx` and `PendingPage.tsx` imported `react-router-dom`, which isn't a dependency. They now use the project's hash router `navigate()` (like `SuccessPage` already did).
 - [ ] **P0** `backend/Dockerfile` is empty and `docker-compose.yml` only starts Postgres. The subject expects the whole stack to start with one command: add backend and frontend services (and HTTPS/nginx in front, if required).
-- [ ] **P0** Hardcoded database credentials in `docker-compose.yml` (`TEST` / `TSET`). Move them to `.env` and reference them with `${POSTGRES_PASSWORD}`.
+- [ ] **P0** Hardcoded database credentials in `docker-compose.yml`. Move them to `.env` and reference them with `${POSTGRES_PASSWORD}`.
 - [ ] **P1** Alembic is set up (`backend/alembic/env.py`) but has no migrations, and `db_init()` runs `create_all()` at import time (`app/main.py:19`). Generate a first migration and drop `create_all()`; otherwise every model change means wiping the database.
 - [ ] **P1** `npm run lint` fails with pre-existing errors: `setState` inside effects (`App.tsx`, `NotificationSection.tsx`) and non-component exports (`ConversationListPane.tsx` exports `conversationName`; `Avatar.tsx`).
 - [ ] **P2** There are no tests at all, backend or frontend. Start with pytest for auth, chat permissions and notifications.
@@ -86,10 +100,10 @@ Priority tags: **P0** = broken / security hole, fix before anything else · **P1
 - [x] **P1** Chat auto-scrolls to the newest message; bubbles go up to 85% wide on phones; long names truncate; inputs use 16px text on phones (stops iOS zoom on focus).
 - [x] **P1** Profile header wraps on phones instead of crushing the buttons; the settings avatar row no longer overflows its card.
 - [x] **P1** Notifications: full-bleed list on phones, tighter padding, previews clamped to 2 lines.
-- [x] **P1** The serif heading font was never applied: `font-['Newsreader', Georgia, serif]` contains spaces, so Tailwind never generated the class (21 places). Replaced with `font-serif`, defined in `index.css`.
+- [x] **P1** The serif heading font was never applied: `font-['Newsreader', Georgia, serif]` contains spaces, so Tailwind never generated the class (21 places). Replaced with `font-serif`, defined in `index.css`. The Google Fonts link in `index.html` was also broken (HTTP 400 from malformed axis values `0.6..72`, plus `rel="preconnet"`), so neither Newsreader nor Inter ever loaded; fixed.
 - [x] **P1** Accessibility: sidebar buttons had no accessible name on phones (label was `display:none`), conversation rows and notifications were click-only `div`s. They now have `aria-label` / `aria-current`, are real buttons, or are keyboard-operable.
 - [x] **P2** The top-bar bell opens Notifications and the avatar opens the profile (both did nothing); the avatar shows the signed-in user instead of a hardcoded "Anass Elmendili".
-- [ ] **P2** Colors are hardcoded hex values everywhere (`#14151C`, `#2A2B35`, …) and leftover `border-surface-border`-style classes don't exist. Move the colors to `@theme` tokens in `index.css`.
+- [ ] **P2** Colors are hardcoded hex values everywhere (`#14151C`, `#2A2B35`, …). Move them to `@theme` tokens in `index.css`.
 - [ ] **P2** Auth pages (`LoginPage`, `RegisterPage`, `ResetPassPage`) were not re-checked at phone width.
 
 ## 8. Repo hygiene
@@ -100,3 +114,14 @@ Priority tags: **P0** = broken / security hole, fix before anything else · **P1
 - [ ] **P2** Unused files: `data/mockNotifications.ts`, `data/mockMessages.ts`, the commented-out old `App.tsx` at the bottom of the file, about 100 lines of tutorial comments in `NotificationItem.tsx`, and the step-by-step notes in `chat/service.py` / `chat/router.py`.
 - [ ] **P2** Use `logging` instead of `print()` throughout the backend.
 - [ ] **P2** Too many overlapping docs at the root (`HANDOFF.md`, `INTEGRATION_PLAN.md`, `PROJECT_STATUS.md`, `THE_REST_OF_THE_FRONT.md`, `Learn.md`, `Struct.md`, …). Merge them into `README.md` + `docs/`.
+
+## 9. Open items from the gstack `/review` of the responsive branch
+
+The review used 5 specialists, a red team and an adversarial reviewer. It found no critical issues. These four fixes were applied: the Google Fonts link (it returned HTTP 400), the `transition.colors` typo, a height fallback for browsers without `dvh`, and two stale lines in this list. The items below change behavior, so they still need your decision:
+
+- [ ] **P1** Clicking the "FD /" logo does nothing while you're on Messages or Notifications. Those tabs don't change the URL, and the bell now sends people there more often. Fix: make the logo click go to Feed from any tab, or give Messages and Notifications real routes (see §3).
+- [ ] **P1** A half-typed message stays in the box when you switch conversations, and Enter then sends it to the wrong person. Fix: `key={selectedConversationId}` on `<MessageComposer>` in `App.tsx`.
+- [ ] **P2** Chat jumps to the newest message even while you're reading older ones. Fix: scroll only the message list, and only when it's opened, after you send, or when you're already near the bottom.
+- [ ] **P2** On phones, the top-bar bell and avatar are 28–32px; the finger-size guideline is 44px. The bottom tabs are icons only. iPhone safe-area padding does nothing without `viewport-fit=cover` in `index.html`.
+- [ ] **P2** The conversation stays "open" after you switch away from the Messages tab, so new messages keep getting marked as read in the background. Fix: leave the socket room when the tab changes.
+- [ ] **P2** Not reviewed by a second model: gstack's Codex check couldn't run because Codex isn't installed.
