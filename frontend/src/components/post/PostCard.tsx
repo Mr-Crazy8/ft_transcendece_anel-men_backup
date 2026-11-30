@@ -25,7 +25,7 @@ export default function PostCard({ post, variant, onClick }: PostCardProps) {
                     <span aria-hidden="true" className="text-xs text-[#5D5E6B]">.</span>
                     <span className="text-xs text-[#5D5E6B]">{post.readMinutes} min read</span>
                 </div>
-                <h3 className="mb-2.5 font-[Newsreader, Georgia, serif] text-2xl md:text-3xl font-normal leading-snug tracking-tight text-[#F4F4F7] transition.colors group-hover:text-[#9B8BFF]">
+                <h3 className="mb-2.5 font-serif text-2xl md:text-3xl font-normal leading-snug tracking-tight text-[#F4F4F7] transition.colors group-hover:text-[#9B8BFF]">
                     {post.title}
                 </h3>
                 <p className="text-sm leading-relaxed text-[#9E9EA7]">{post.excerpt}</p> 
@@ -51,7 +51,7 @@ export default function PostCard({ post, variant, onClick }: PostCardProps) {
                 </span>
             </div>
 
-            <h2 className="mb-2 font-[Newsreader , Georgia, serif] text-2xl sm:text-3xl font-normal leading-snug tracking-tight text-[#F4F4F7]">
+            <h2 className="mb-2 font-serif text-2xl sm:text-3xl font-normal leading-snug tracking-tight text-[#F4F4F7]">
             {post.title}
             </h2>
             <p className="mb-4 max-w-2xl text-sm leading-relaxed text-[#9E9EA7]">

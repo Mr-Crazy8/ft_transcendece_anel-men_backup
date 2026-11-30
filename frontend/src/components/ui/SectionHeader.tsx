@@ -14,7 +14,7 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
     return (
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#2A2B35]">
-            <h2 className="font-['Newsreader', Georgia, serif] text-xl sm:text-2xl font-normal tracking-tight text-[#F4F4F7]">
+            <h2 className="font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#F4F4F7]">
                 {title}
             </h2>
             {(meta || children) && (

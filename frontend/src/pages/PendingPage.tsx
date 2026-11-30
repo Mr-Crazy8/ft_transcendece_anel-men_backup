@@ -1,8 +1,7 @@
 import SectionHeader from "../components/ui/SectionHeader";
-import { useNavigate } from 'react-router-dom'
+import { navigate } from '../router'
 
 export default function PendingPage() {
-    const navigate = useNavigate()
 
 
     return (

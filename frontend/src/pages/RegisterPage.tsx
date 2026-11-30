@@ -25,7 +25,7 @@ export default function RegisterPage() {
             <span className="text-[12.5px] uppercase tracking-[0.2em] font-medium text-[#5D5E6B] mb-7 block">
               01 / Your next chapter
             </span>
-            <h1 className="font-['Newsreader', Georgia, serif] text-5xl sm:text-6xl lg:text-[4.25rem] text-[#F4F4F7] font-normal leading-[1.08] tracking-tight mb-8">
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] text-[#F4F4F7] font-normal leading-[1.08] tracking-tight mb-8">
               Great minds<br />deserve good<br />company.
             </h1>
             <p className="text-[15.5px] leading-relaxed text-[#9E9EA7] max-w-[480px] mb-12 font-normal">

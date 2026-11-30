@@ -15,8 +15,14 @@ type NotificationItemProps = {
 export default function NotificationItem({actorName, actionText, context, time,  unread, quote, onClick} : NotificationItemProps)
 {
     return (
-        <div onClick={onClick} className="flex items-start gap-4 p-4 rounded-none bg-[#1A1B22] border border-[#2A2B35] hover:border-[#3F404E] transition-colors cursor-pointer">
-            <Avatar name={actorName} size="w-10 h-10"/>
+        <div
+            onClick={onClick}
+            role={onClick ? 'button' : undefined}
+            tabIndex={onClick ? 0 : undefined}
+            onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } } : undefined}
+            className={`flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-[#1A1B22] border-b border-[#2A2B35] transition-colors ${onClick ? 'cursor-pointer hover:bg-[#1E1F27] focus-visible:outline focus-visible:outline-[#6C63FF]' : ''}`}
+        >
+            <Avatar name={actorName} size="w-9 h-9 sm:w-10 sm:h-10"/>
 
             <div className="flex-1 min-w-0">
                 <p className="text-sm text-[#F4F4F7]">
@@ -25,13 +31,13 @@ export default function NotificationItem({actorName, actionText, context, time, 
                 </p>
 
                 {quote && (
-                    <p className="mt-1 text-sm italic text-[#9E9EA7]">
+                    <p className="mt-1 text-sm italic text-[#9E9EA7] line-clamp-2 break-words">
                         "{quote}"
                     </p>
                 )}
 
                 <p className="mt-1 text-xs text-[#5D5E6B]">
-                    {context} . {time}
+                    {context} · {time}
                 </p>
             </div>
 

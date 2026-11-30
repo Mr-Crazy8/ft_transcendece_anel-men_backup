@@ -107,7 +107,7 @@ export default function PostDetail({ postId, post, comments }: PostDetailProps) 
                 createdAtLabel={p.createdAtLabel}
                 readMinutes={p.readMinutes}
             />
-            <h1 className="my-4 font-[Newsreader, Georgia, serif] text-3xl sm:text-4xl font-normal leading-tight tracking-tight text-[#F4F4F7]">{p.title}</h1>
+            <h1 className="my-4 font-serif text-3xl sm:text-4xl font-normal leading-tight tracking-tight text-[#F4F4F7]">{p.title}</h1>
             <ArticleBody body={p.body} />
             <AuthorBlock 
                 avatarInitials={p.author.initials}

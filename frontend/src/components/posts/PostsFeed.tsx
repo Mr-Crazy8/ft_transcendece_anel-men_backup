@@ -79,7 +79,7 @@ export default function PostsFeed({currentUserId, username, refreshKey  = 0, onC
   {
     return (
         <div className="bg-[#13141B] border border-[#202330] rounded-xl p-10 flex flex-col items-center justify-center text-center min-h-[240px]">
-            <h3 className="text-2xl font-['Newsreader', Georgia, serif] text-white tracking-tight font-medium">
+            <h3 className="text-2xl font-serif text-white tracking-tight font-medium">
                {username ? 'Nothing published yet.' : 'No posts yet.'}
             </h3>
             <p className="mt-2 text-[13px] text-gray-400 leading-relaxed max-w-sm">

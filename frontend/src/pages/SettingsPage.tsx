@@ -190,7 +190,7 @@ export default function SettingsPage()
           <p className="text-[10px] tracking-[0.16em] uppercase font-semibold text-[#5D5E6B]">
             Account / <button type="button" onClick={() => navigate('/profile')} className="hover:text-[#9E9EA7]">Public profile</button>
           </p>
-          <h1 className="font-['Newsreader', Georgia, serif] text-3xl sm:text-[34px] font-normal tracking-tight text-[#F4F4F7] pt-1">
+          <h1 className="font-serif text-3xl sm:text-[34px] font-normal tracking-tight text-[#F4F4F7] pt-1">
             Settings
           </h1>
           <p className="text-xs sm:text-[13px] text-[#9E9EA7] pt-0.5">
@@ -220,7 +220,7 @@ export default function SettingsPage()
                 type="file"
                 accept="image/png,image/jpeg"
                 onChange={(e) => setAvatarFile(e.target.files?.[0] ?? null)}
-                className="flex-1 text-[11px] text-[#9E9EA7] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[11px] file:font-medium file:bg-[#1A1B22] file:text-[#F4F4F7] hover:file:bg-[#272b38] file:cursor-pointer"
+                className="flex-1 min-w-0 text-[11px] text-[#9E9EA7] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[11px] file:font-medium file:bg-[#1A1B22] file:text-[#F4F4F7] hover:file:bg-[#272b38] file:cursor-pointer"
               />
               <button
                 type="submit"

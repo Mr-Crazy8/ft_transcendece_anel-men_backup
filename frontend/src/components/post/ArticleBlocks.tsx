@@ -15,7 +15,7 @@ export default function ArticlBlocks({ block }: ArticlBlocksProps) {
 
     if (block.type === 'heading') {
         return (
-            <h2 className="font-[Newsreader, Georgia, serif] pt-4 text-[26px] font-normal tracking-tight text-white">
+            <h2 className="font-serif pt-4 text-[26px] font-normal tracking-tight text-white">
                 {block.text}
             </h2>
         )

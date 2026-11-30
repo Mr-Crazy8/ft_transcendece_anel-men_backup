@@ -25,7 +25,7 @@ export default function LoginPage() {
             <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#5D5E6B] mb-6">
               Your community is waiting
             </p>
-            <h1 className="font-['Newsreader', Georgia, serif] text-5xl md:text-6xl lg:text-[68px] leading-[1.08] font-normal text-[#F4F4F7] mb-8 tracking-[-0.015em]">
+            <h1 className="font-serif text-5xl md:text-6xl lg:text-[68px] leading-[1.08] font-normal text-[#F4F4F7] mb-8 tracking-[-0.015em]">
               Good<br />conversations<br />don&rsquo;t end here.
             </h1>
             <p className="text-[#9E9EA7] text-[15px] sm:text-base leading-relaxed max-w-lg mb-10">

@@ -50,7 +50,7 @@ export default function LoginCom()
         <section className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="w-full max-w-[460px] bg-[#14151C] border border-[#2A2B35] rounded-2xl p-8 sm:p-10 shadow-2xl relative">
               <div className="mb-7">
-                <h2 className="font-['Newsreader', Georgia, serif] text-3xl sm:text-4xl font-normal text-[#F4F4F7] mb-3">
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#F4F4F7] mb-3">
                   Welcome back.
                 </h2>
                 <p className="text-[#9E9EA7] text-xs sm:text-sm">

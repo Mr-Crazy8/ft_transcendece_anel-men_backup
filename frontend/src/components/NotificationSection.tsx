@@ -11,7 +11,7 @@ type SectionLabelProps = {
 
 function SectionLabel({label} :SectionLabelProps) {
     return (
-        <div className="px-5 py-3 border-b-[#2A2B35]  border-surface-border/50  text-[11px] font-semibold text-gray-400 tracking-wider" >
+        <div className="px-4 sm:px-5 py-3 border-b border-[#2A2B35] text-[11px] font-semibold text-gray-400 tracking-wider" >
             {label}
         </div>
     )
@@ -133,17 +133,17 @@ export default function NotificationSection() {
     }
 
     return (
-        <section className="bg-surface-card border  border-[#2A2B35] border-surface-border rounded-xl shadow-lg overflow-hidden w-full">
+        <section className="bg-[#14151C] border-y sm:border border-[#2A2B35] sm:rounded-xl shadow-lg overflow-hidden w-full">
 
 
 
-            <div className="p-4 border-b border-[#2A2B35] border-surface-border/80 flex items-center justify-between">
+            <div className="p-3 sm:p-4 border-b border-[#2A2B35] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center space-x-2">
                     <button onClick={() => setFilter('all')} className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition ${filter === 'all' ? 'bg-[#252733] text-white border border-[#353744]/40' : 'text-gray-400 hover:text-gray-200'}`}>
                     All
                     </button>
                     <button  onClick={() => setFilter('unread')}  className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition ${filter === 'unread' ? 'bg-[#252733] text-white border border-[#353744]/40': 'text-gray-400 hover:text-gray-200'}`}>
-                        Unread . {unreadCount}
+                        Unread · {unreadCount}
                     </button>
                 </div>
                 <button onClick={handleMarkAllAsRead}  className="text-xs text-indigo-400 hover:text-indigo-400 font-medium transition cursor-pointer">
@@ -153,7 +153,7 @@ export default function NotificationSection() {
 
             {loading && (
                 <div className="text-center text-xs text-[#5D5E6B] py-8">
-                    Loading notification...
+                    Loading notifications...
                 </div>
             )}
 

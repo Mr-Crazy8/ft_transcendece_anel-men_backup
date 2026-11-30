@@ -162,7 +162,7 @@ export default function ResetPassPage() {
         <main className="flex-1 flex items-center justify-center px-4 py-16">
             <div className="w-full max-w-md bg-[#14151C] border border-[#2A2B35] rounded-xl p-6">
 
-                <h1 className="font-['Newsreader', Georgia, serif] text-2xl text-[#F4F4F7] mb-2">
+                <h1 className="font-serif text-2xl text-[#F4F4F7] mb-2">
                     {step === 'email' && 'Forgot Password'}
                     {step === 'verify' && 'Verify Your Email'}
                     {step === 'reset' && 'Reset Password'}

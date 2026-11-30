@@ -31,7 +31,7 @@ export default function CenteredStatus({
                     </div>
                 )}
 
-                <h1 className="font-['Newsreader', Georgia, serif] text-[32px] sm:text-[40px] font-normal leading-[1.15] tracking-tight">
+                <h1 className="font-serif text-[32px] sm:text-[40px] font-normal leading-[1.15] tracking-tight">
                     {title}
                 </h1>
 

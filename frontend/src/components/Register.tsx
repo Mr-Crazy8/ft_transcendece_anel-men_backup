@@ -52,7 +52,7 @@ export default function RegisterCom() {
           <div className="mb-6">
             <h2
               id="register-heading"
-              className="font-['Newsreader', Georgia, serif] text-3xl sm:text-[2rem] text-[#F4F4F7] font-normal tracking-tight mb-2"
+              className="font-serif text-3xl sm:text-[2rem] text-[#F4F4F7] font-normal tracking-tight mb-2"
             >
               Create your account
             </h2>

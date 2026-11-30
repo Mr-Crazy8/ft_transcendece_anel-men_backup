@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import Sidebar from './components/ui/Sidebar'
+import Sidebar, { type NavigationTab } from './components/ui/Sidebar'
 import NotificationSection from './components/NotificationSection'
 import MessageBubble from './components/chat/MessageBubble'
 import MessageComposer from './components/chat/MessageComposer'
@@ -11,7 +11,6 @@ import type { ConversationResponse, MessageResponse } from './types/api'
 import Router, { navigate, useHashRoute, AUTH_ROUTES } from './router'
 import { useAuth } from './utils/api'
 
-type NavigationTab = 'feed' | 'explore' | 'connections' | 'messages' | 'notifications' | 'settings'
 
 //const currentUserId = 1 // Placeholder for the current authenticated user's ID 
 
@@ -38,6 +37,7 @@ export default function App() {
   const isAuthRoute = AUTH_ROUTES.includes(route)
 
   const joinedConversationId = useRef<number | null>(null)
+  const messagesEndRef = useRef<HTMLDivElement | null>(null)
 
 
   // ── CHANGED: three-way gate — logged-out visitors only see the auth pages,
@@ -54,6 +54,8 @@ export default function App() {
       setActiveTab('explore')
     else if (route === 'settings')
       setActiveTab('settings')
+    else if (route === 'profile')
+      setActiveTab('profile')
     else if (route === '')
       setActiveTab('feed')
   }, [route])
@@ -134,6 +136,11 @@ export default function App() {
     }
   }, [selectedConversationId])
 
+  // Keep the newest message in view when the thread loads or grows.
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ block: 'end' })
+  }, [messages.length, selectedConversationId, activeTab])
+
 
 
 
@@ -177,56 +184,85 @@ export default function App() {
   }
 
   return (
+    <div className="h-dvh bg-[#0E0F13] text-[#F4F4F7] flex flex-col overflow-hidden">
 
-    <div className="min-h-screen bg-[#0E0F13] text-[#F4F4F7] flex flex-col">
+      <TopNavbar
+        onSearchChange={setSearchQuery}
+        searchQuery={searchQuery}
+        userName={user.username}
+        onNotificationsClick={() => handleTabChange('notifications')}
+        onAvatarClick={() => { navigate('/profile'); setActiveTab('profile') }}
+      />
 
-      <TopNavbar onSearchChange={setSearchQuery} searchQuery={searchQuery}/>
+      <div className="flex-1 min-h-0 flex">
 
-      <div className="flex-1   flex flex-col md:flex-row overflow-hidden  ">
+        <Sidebar activeTab={activeTab} onTabChange={handleTabChange} />
 
-          <Sidebar activeTab={activeTab} onTabChange={handleTabChange} />
+        {/* pb-14: room for the fixed bottom tab bar on phones */}
+        <main className={`flex-1 min-w-0 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0 ${activeTab === 'messages' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
 
-          {activeTab === 'notifications' && <NotificationSection key={NotificationsRefresh} />}
+          {activeTab === 'notifications' && (
+            <div className="mx-auto max-w-3xl px-0 sm:px-6 py-0 sm:py-8">
+              <NotificationSection key={NotificationsRefresh} />
+            </div>
+          )}
 
           {activeTab === 'messages' && (
-            <div className="flex flex-col md:flex-row flex-1  overflow-hidden">
+            <div className="h-full flex overflow-hidden">
 
-              <div className="w-full md:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[#2A2B35]">
-                
+              {/* Conversation list: full width on phones (hidden once a chat is open), fixed column from md up */}
+              <div className={`${selectedConversationId !== null ? 'hidden md:block' : 'block'} w-full md:w-72 lg:w-80 shrink-0 md:border-r border-[#2A2B35] min-h-0`}>
                 <ConversationListPane
                   conversations={conversations}
                   currentUserId={currentUserId}
                   selectedConversationId={selectedConversationId}
                   onSelectConversation={setSelectedConversationId}
                 />
-              </div>  
-
-              <div className="flex-1 flex flex-col h-full bg-[#14151C]">
-                    <div className="p-4 border-b border-[#2A2B35] bg-[#1A1B22]">
-                          <h1 className="text-sm font-semibold text-[#F4F4F7]">
-                            {conversationTitle ?? 'Select a conversation'}
-                          </h1>
-                    </div>
-                    <div className="flex-1 p-4 overflow-y-auto space-y-3">
-                      {conversationMessages.map((msg) => (
-                        <MessageBubble
-                          key={msg.id}
-                          message={msg}
-                          isCurrentUser={msg.sender_id === currentUserId}
-                        />
-                      ))}
-                      {conversationMessages.length === 0 && (
-                        <div className="text-center text-xs text-[#5D5E6B] py-8">
-                          NO messages yet. Start the conversation!
-                        </div>
-                      )}
-                    </div>
-                    <MessageComposer onSendMessage={handleSendMessage} />
               </div>
+
+              {/* Thread: full screen on phones, remaining space from md up */}
+              <section className={`${selectedConversationId !== null ? 'flex' : 'hidden md:flex'} flex-1 min-w-0 flex-col h-full bg-[#14151C]`}>
+                <div className="shrink-0 flex items-center gap-2 px-2 sm:px-4 h-14 border-b border-[#2A2B35] bg-[#1A1B22]">
+                  <button
+                    type="button"
+                    aria-label="Back to conversations"
+                    onClick={() => setSelectedConversationId(null)}
+                    className="md:hidden p-2 -ml-1 rounded-md text-[#9E9EA7] hover:text-[#F4F4F7] hover:bg-[#252733]"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M15 18l-6-6 6-6" /></svg>
+                  </button>
+                  <h1 className="text-sm font-semibold text-[#F4F4F7] truncate">
+                    {conversationTitle ?? 'Select a conversation'}
+                  </h1>
+                </div>
+
+                <div className="flex-1 min-h-0 p-3 sm:p-4 overflow-y-auto space-y-3">
+                  {conversationMessages.map((msg) => (
+                    <MessageBubble
+                      key={msg.id}
+                      message={msg}
+                      isCurrentUser={msg.sender_id === currentUserId}
+                    />
+                  ))}
+                  {conversationMessages.length === 0 && (
+                    <div className="text-center text-xs text-[#5D5E6B] py-8">
+                      {selectedConversationId === null ? 'Pick a conversation to start chatting.' : 'No messages yet. Start the conversation!'}
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                {selectedConversationId !== null && <MessageComposer onSendMessage={handleSendMessage} />}
+              </section>
             </div>
           )}
 
-          {activeTab !== 'notifications' && activeTab !== 'messages' && <Router />}
+          {activeTab !== 'notifications' && activeTab !== 'messages' && (
+            <div className="px-4 sm:px-6">
+              <Router />
+            </div>
+          )}
+        </main>
       </div>
     </div>
   )

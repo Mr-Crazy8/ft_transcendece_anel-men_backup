@@ -72,7 +72,7 @@ export default function ExplorePage() {
     return (
         <section className="mx-auto max-w-4xl py-8">
             <div className="mb-6 flex items-center justify-between">
-                <h2 className="font-[Newsreader, Georgia, serif] text-2xl font-medium text-[#F4F4F7]">
+                <h2 className="font-serif text-2xl font-medium text-[#F4F4F7]">
                     Explore
                 </h2>
                 <span className="text-sm text-[#9E9EA7]">

@@ -187,7 +187,7 @@ export default function CreatePostPage() {
                                             type="text"
                                             value={block.text}
                                             onChange={(e) => updateBlock(index, e.target.value)}
-                                            className="w-full px-4 py-3 bg-[#1A1B22] border border-[#2A2B35] rounded-lg text-[#F4F4F7] placeholder:text-[#6D7689] focus:border-[#6C63FF] focus:outline-none transition-colors font-[Newsreader, Georgia, serif] text-xl" 
+                                            className="w-full px-4 py-3 bg-[#1A1B22] border border-[#2A2B35] rounded-lg text-[#F4F4F7] placeholder:text-[#6D7689] focus:border-[#6C63FF] focus:outline-none transition-colors font-serif text-xl" 
                                             placeholder="Heading"
                                         />
                                     )}
@@ -221,7 +221,7 @@ export default function CreatePostPage() {
                         </Button>
                     </div>
                     <article className="prose prose-invert max-w-none">
-                        <h1 className="font-[Newsreader, Georgia, serif] text-3xl font-normal tracking-tight text-[#F4F4F7] mb-4">
+                        <h1 className="font-serif text-3xl font-normal tracking-tight text-[#F4F4F7] mb-4">
                             {title}
                         </h1>
                         <div className="text-sm text-[#9E9EA7] mb-6">
@@ -234,7 +234,7 @@ export default function CreatePostPage() {
                                         <p className="text-[18px] text-[#E2E5EA] leading-relaxed font-normal">{block.text}</p>
                                     )}
                                     {block.type === 'heading' && (
-                                        <h2 className="font-[Newsreader, Georgia, serif] pt-4 text-[26px] font-normal tracking-tight text-white">{block.text}</h2>
+                                        <h2 className="font-serif pt-4 text-[26px] font-normal tracking-tight text-white">{block.text}</h2>
                                     )}
                                     {block.type === 'quote' && (
                                         <blockquote className="mt-4 border-l-2 border-[#2A2B35] pl-6 italic font-normal text-[#9E9EA7] leading-relaxed">

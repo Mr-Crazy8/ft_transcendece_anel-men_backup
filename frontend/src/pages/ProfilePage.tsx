@@ -38,14 +38,14 @@ export default function ProfilePage() {
   return (
     <section className="mx-auto max-w-4xl py-8 space-y-7">
 
-      <div className="flex items-baseline justify-between pt-1">
-        <h1 className="font-['Newsreader', Georgia, serif] text-4xl tracking-tight text-[#F4F4F7] font-normal">Your profile</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-1">
+        <h1 className="font-serif text-3xl sm:text-4xl tracking-tight text-[#F4F4F7] font-normal">Your profile</h1>
         <span className="text-[11px] font-semibold tracking-[0.16em] text-[#5D5E6B] uppercase">Your public presence</span>
       </div>
 
-      <div className="bg-[#14151C] border border-[#2A2B35] rounded-xl p-7 shadow-xl">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-5">
+      <div className="bg-[#14151C] border border-[#2A2B35] rounded-xl p-5 sm:p-7 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="flex items-center gap-4 sm:gap-5 min-w-0">
             <div className="w-[72px] h-[72px] rounded-full bg-[#1A1B22] border border-[#2A2B35] flex items-center justify-center shrink-0 overflow-hidden">
               {user.avatar_url ? (
                 <img src={user.avatar_url} alt={user.username} className="w-full h-full object-cover" />
@@ -53,9 +53,9 @@ export default function ProfilePage() {
                 <span className="text-xl font-semibold tracking-wide text-[#F4F4F7]">{initials}</span>
               )}
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="font-['Newsreader', Georgia, serif] text-2xl text-[#F4F4F7] tracking-tight">{user.username}</h2>
+                <h2 className="font-serif text-2xl text-[#F4F4F7] tracking-tight">{user.username}</h2>
                 <span className="inline-flex items-center justify-center text-amber-500" title="Verified Member">
                   <svg className="w-[19px] h-[19px]" fill="none" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" fill="#D99B26" r="9"></circle>
@@ -63,7 +63,7 @@ export default function ProfilePage() {
                   </svg>
                 </span>
               </div>
-              <p className="text-[14px] text-[#C4C9D5] font-normal">{handle} · {user.email}</p>
+              <p className="text-[14px] text-[#C4C9D5] font-normal break-all">{handle} · {user.email}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export default function ProfilePage() {
 
         <div className="my-5 border-t border-[#2A2B35]"></div>
 
-        <div className="flex items-center space-x-8 text-[13px]">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[13px]">
           <div><span className="font-bold text-[#F4F4F7]">{postCount}</span><span className="text-[#9E9EA7] font-medium ml-1">posts</span></div>
           <div><span className="font-bold text-[#F4F4F7]">0</span><span className="text-[#9E9EA7] font-medium ml-1">connections</span></div>
           <div><span className="font-bold text-[#F4F4F7]">0</span><span className="text-[#9E9EA7] font-medium ml-1">followers</span></div>

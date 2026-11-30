@@ -18,13 +18,15 @@ export default function MessageComposer({onSendMessage } : MessageComposerProps)
 
 
     return (
-        <form onSubmit={handleSubmit} className="flex items-center gap-2 p-3 bg-[#14151C] border-t border-[#2A2B35]">
+        <form onSubmit={handleSubmit} className="shrink-0 flex items-center gap-2 p-2 sm:p-3 bg-[#14151C] border-t border-[#2A2B35]">
             <input
                 type="text"
+                aria-label="Message"
+                enterKeyHint="send"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Type a message..."
-                className="flex-1 bg-[#1A1B22] border border-[#2A2B35] rounded-lg px-4 py-2.5 text-sm text-[#F4F4F7] placeholder-[#5D5E6B] focus:outline-none focus:border-[#6C63FF]"
+                className="flex-1 min-w-0 bg-[#1A1B22] border border-[#2A2B35] rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#F4F4F7] placeholder-[#5D5E6B] focus:outline-none focus:border-[#6C63FF]"
             />
 
             <button

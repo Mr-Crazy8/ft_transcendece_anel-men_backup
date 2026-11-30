@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { navigate } from '../router'
 import Button from '../components/ui/Button'
 import ProgressBar from '../components/ui/ProgressBar'
 import SectionHeader from '../components/ui/SectionHeader'
@@ -38,7 +38,6 @@ const QUESTIONS = [
 export default function InterviewPage() {
     const [currentStep, setCurrentStep] = useState(0)
     const [answers, setAnswers] = useState<Record<number, string>>({})
-    const navigate = useNavigate()
 
 
     const currentQuestion = QUESTIONS[currentStep]
