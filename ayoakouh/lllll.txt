@@ -1,0 +1,17 @@
+|  |  |
+|---|---:|
+| Finish POST /interview/sessions, then add the GET and answer-submission routes 
+| 30–45 min |
+| Register the router, start PostgreSQL and FastAPI, verify the tables, and check /docs 
+| 45–60 min |
+| Test all 10 required behaviors with authenticated users and verify
+ concurrent submissions in PostgreSQL | 75–90 min |
+| Practice explaining the backend for evaluation |
+ 30 min |
+
+
+
+
+
+
+
